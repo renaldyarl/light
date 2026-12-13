@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LIGHT – Lesedi Initiative for Growth, Humanity and Transformation</title>
+    <meta
+      name="description"
+      content="LIGHT is a South African NGO dedicated to combating educational inequality so every child has access to quality education and equal opportunity."
+    />
+    <meta name="theme-color" content="#0b2a55" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08142b" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LIGHT" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="LIGHT – Lesedi Initiative for Growth, Humanity and Transformation"
+    />
+    <meta
+      property="og:description"
+      content="LIGHT is a South African NGO dedicated to combating educational inequality so every child has access to quality education and equal opportunity."
+    />
+    <!-- TODO(content): og:image (and og:url / canonical once the host is decided). -->
+
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('light-theme');
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+          var color = dark ? '#08142b' : '#0b2a55';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+            meta.setAttribute('content', color);
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
